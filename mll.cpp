@@ -369,3 +369,65 @@ void cariDestinasi(ListDestinasi LD, ListRelasi LR, string kata) {
         cout << "Tidak ada destinasi dengan kata kunci \"" << kata << "\"." << endl;
     }
 }
+
+
+/* ======================= BST HARGA PAKET ======================= */
+
+adrBST alokasiBST(adrPaket P) {
+    adrBST N = new nodeBST;
+    N->paket = P;
+    N->left = NULL;
+    N->right = NULL;
+    return N;
+}
+
+void insertBST(adrBST &root, adrBST N) {
+    if (root == NULL) {
+        root = N;
+    } else if (N->paket->info.harga < root->paket->info.harga) {
+        insertBST(root->left, N);
+    } else {
+        insertBST(root->right, N);
+    }
+}
+
+void buatBSTHarga(ListPaket L, adrBST &root) {
+    adrPaket P = L.first;
+    while (P != NULL) {
+        insertBST(root, alokasiBST(P));
+        P = P->next;
+    }
+}
+
+void inorderBST(adrBST root, int &nomor) {
+    if (root != NULL) {
+        inorderBST(root->left, nomor);
+        nomor++;
+        cout << nomor << ". ";
+        printPaket(root->paket);
+        inorderBST(root->right, nomor);
+    }
+}
+
+void cariBudgetBST(adrBST root, int budget, int &jumlah) {
+    if (root != NULL) {
+        // subtree kiri selalu lebih murah, jadi selalu dicek
+        cariBudgetBST(root->left, budget, jumlah);
+        // subtree kanan hanya dicek kalau node ini masih masuk budget
+        if (root->paket->info.harga <= budget) {
+            jumlah++;
+            cout << jumlah << ". ";
+            printPaket(root->paket);
+            cariBudgetBST(root->right, budget, jumlah);
+        }
+    }
+}
+
+void hapusBST(adrBST &root) {
+    if (root != NULL) {
+        hapusBST(root->left);
+        hapusBST(root->right);
+        delete root;
+        root = NULL;
+    }
+}

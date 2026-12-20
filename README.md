@@ -13,13 +13,15 @@ Kelompok 6 - Kelas IF-49-04
 
 Program untuk mengelola paket wisata Jogja dan destinasi wisatanya menggunakan
 Multi Linked List model MLL-02. Satu paket bisa berisi banyak destinasi dan satu
-destinasi bisa masuk ke banyak paket.
+destinasi bisa masuk ke banyak paket. Selain itu, Binary Search Tree (BST) dipakai
+untuk mengurutkan dan mencari paket berdasarkan harga.
 
 | List | Isi | Jenis | Insert |
 |---|---|---|---|
 | Parent | Paket wisata | Doubly Linked List (first, last) | Insert last |
 | Child | Destinasi | Singly Linked List (first) | Insert first |
 | Relasi | Paket - Destinasi | Singly Linked List (first) | Insert last |
+| BST | Paket (key = harga) | Binary Search Tree (root, left, right) | Kecil ke kiri, besar/sama ke kanan |
 
 ## File
 
@@ -40,6 +42,8 @@ destinasi bisa masuk ke banyak paket.
 9. Hapus destinasi (beserta relasinya)
 10. Cari paket (kata kunci nama)
 11. Cari destinasi (kata kunci nama/lokasi) dan paket yang mengunjunginya
+12. Lihat paket urut harga termurah (BST, inorder)
+13. Cari paket sesuai budget (BST)
 
 ## Cara Menjalankan
 

@@ -16,6 +16,8 @@ int main() {
     ListRelasi LR;
     adrPaket P;
     adrDestinasi D;
+    adrBST root;
+    int nomor, budget;
     string id, nama, lokasi, idPaket, idDestinasi;
     int durasi, harga;
     int pilihan = -1;
@@ -153,6 +155,30 @@ int main() {
             cout << endl;
             cariDestinasi(LD, LR, nama);
 
+        } else if (pilihan == 12) {
+            root = NULL;
+            nomor = 0;
+            buatBSTHarga(LP, root);
+            cout << "Paket urut dari harga termurah:" << endl;
+            inorderBST(root, nomor);
+            if (nomor == 0) {
+                cout << "Belum ada paket wisata." << endl;
+            }
+            hapusBST(root);
+
+        } else if (pilihan == 13) {
+            cout << "Budget per orang (Rp): ";
+            cin >> budget;
+            root = NULL;
+            nomor = 0;
+            buatBSTHarga(LP, root);
+            cout << endl << "Paket yang sesuai budget:" << endl;
+            cariBudgetBST(root, budget, nomor);
+            if (nomor == 0) {
+                cout << "Tidak ada paket dengan harga di bawah budget tersebut." << endl;
+            }
+            hapusBST(root);
+
         } else if (pilihan != 0) {
             cout << "Menu tidak tersedia." << endl;
         }
@@ -179,6 +205,8 @@ void tampilMenu() {
     cout << "9. Hapus destinasi" << endl;
     cout << "10. Cari paket" << endl;
     cout << "11. Cari destinasi" << endl;
+    cout << "12. Lihat paket urut harga (BST)" << endl;
+    cout << "13. Cari paket sesuai budget (BST)" << endl;
     cout << "0. Keluar" << endl;
     cout << "Pilih menu: ";
 }

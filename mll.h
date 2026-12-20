@@ -12,6 +12,7 @@ using namespace std;
    List Parent : Paket Wisata -> Doubly Linked List, insert last
    List Child  : Destinasi    -> Singly Linked List, insert first
    List Relasi : Relasi       -> Singly Linked List, insert last
+   BST         : Paket wisata diurutkan berdasarkan harga
    ============================================================== */
 
 
@@ -70,6 +71,17 @@ struct elmRelasi {
 
 struct ListRelasi {
     adrRelasi first;
+};
+
+
+/* ---------------- BST : PAKET BERDASARKAN HARGA ---------------- */
+
+typedef struct nodeBST *adrBST;
+
+struct nodeBST {
+    adrPaket paket;  // menunjuk ke elemen list paket, key = paket->info.harga
+    adrBST left;     // harga lebih kecil
+    adrBST right;    // harga lebih besar atau sama
 };
 
 
@@ -220,5 +232,33 @@ void cariDestinasi(ListDestinasi LD, ListRelasi LR, string kata);
 /* I.S. LD dan LR terdefinisi, kata adalah kata kunci
    F.S. Semua destinasi yang nama/lokasinya mengandung kata tampil
         beserta paket yang mengunjunginya */
+
+/* ======================= SUBPROGRAM BST ======================= */
+
+adrBST alokasiBST(adrPaket P);
+/* I.S. P tidak NULL
+   F.S. Mengembalikan alamat node BST baru yang menunjuk P, left dan right = NULL */
+
+void insertBST(adrBST &root, adrBST N);
+/* I.S. root terdefinisi (boleh NULL), N sudah dialokasi
+   F.S. N masuk ke BST: harga lebih kecil ke kiri, lebih besar atau sama ke kanan */
+
+void buatBSTHarga(ListPaket L, adrBST &root);
+/* I.S. L terdefinisi (boleh kosong), root = NULL
+   F.S. root berisi BST dari semua paket di L dengan key harga */
+
+void inorderBST(adrBST root, int &nomor);
+/* I.S. root terdefinisi (boleh NULL), nomor = 0
+   F.S. Paket tampil urut dari harga termurah sampai termahal */
+
+void cariBudgetBST(adrBST root, int budget, int &jumlah);
+/* I.S. root terdefinisi (boleh NULL), jumlah = 0
+   F.S. Paket dengan harga <= budget tampil urut dari termurah,
+        jumlah berisi banyaknya paket yang tampil */
+
+void hapusBST(adrBST &root);
+/* I.S. root terdefinisi (boleh NULL)
+   F.S. Semua node BST didealokasi dan root = NULL
+        (data paket di list paket tidak ikut terhapus) */
 
 #endif
